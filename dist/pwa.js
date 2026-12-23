@@ -13,5 +13,6 @@ installButton.onclick=async()=>{
   notice('Android: browser menu > Install app or Add to Home screen. iPhone: Safari Share > Add to Home Screen.');
 };
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{offlineReady=await caches.has('waz-invoice-offline-v1');connectionStatus()}).catch(connectionStatus);
+  navigator.serviceWorker.addEventListener('controllerchange',async()=>{offlineReady=await caches.has('waz-invoice-offline-v2');connectionStatus()});
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{offlineReady=await caches.has('waz-invoice-offline-v2');connectionStatus()}).catch(connectionStatus);
 }else connectionStatus();

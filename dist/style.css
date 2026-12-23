@@ -60,3 +60,5 @@
 }
 
 .app-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:18px;font-size:.875rem;color:#455b4f}.app-tools button{min-height:44px}@media print{.app-tools{display:none!important}}
+
+.profile-tools{padding:12px;background:#f3f6f3;border-radius:8px;margin-bottom:18px}.profile-tools .hint{margin-bottom:8px}.profile-tools .actions{margin-top:0}.saved-totals{padding:14px;background:#e5efe5;border-radius:8px;font-size:.875rem;line-height:1.7;overflow-wrap:anywhere}.payment-state{font-weight:700;text-align:right;color:#174e38;margin:8px 0}#payment-summary{font-weight:600;line-height:1.6}button:disabled{opacity:.55;cursor:default}

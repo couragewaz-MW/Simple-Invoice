@@ -39,3 +39,10 @@ Built by Wazingwa with AI-assisted development using ChatGPT/Codex. Review and u
 ## License
 MIT — see LICENSE.
 
+
+## Business profile and payments
+Save a business profile in Your business to reuse the name, contact, location, logo and payment instructions on new documents. Apply saved profile updates only the current document. Existing saved invoices keep their original details.
+
+For invoices, enter the cumulative amount received, optional last payment date and payment method, then save the draft. Status and balance are calculated automatically; payments above the invoice total are rejected. Saved invoice totals exclude quotations and unsaved edits. This is manual tracking, with no payment processing or bank connection.
+
+Version 2 JSON backups include the business profile and payment fields. Version 1 backups and older drafts remain readable; restoring a version 1 backup keeps the current business profile. Profiles and invoices stay on the current device/browser.

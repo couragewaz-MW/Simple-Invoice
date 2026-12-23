@@ -24,3 +24,16 @@ for(const logo of [null,{},"https://example.com/logo.png","javascript:alert(1)",
   "data:image/png;base64,"+"A".repeat(90000)])assert(!valid({...doc,logo}));
 assert(valid(JSON.parse(JSON.stringify({...doc,logo}))));
 console.log("Optional logo and legacy-draft checks passed.");
+
+const {paymentSummary,validProfile}=require("../dist/core.js");
+assert.equal(paymentSummary(doc).status,"Unpaid");
+assert.deepEqual(paymentSummary({...doc,amountPaid:2000}),{paid:200000,balance:790000,status:"Part-paid"});
+assert.equal(paymentSummary({...doc,amountPaid:9900}).status,"Paid");
+assert(!valid({...doc,amountPaid:9901}));assert(!valid({...doc,amountPaid:-1}));assert(!valid({...doc,amountPaid:"no"}));
+assert(!valid({...doc,type:"Quotation",amountPaid:1}));assert(valid({...doc,type:"Quotation",amountPaid:0}));
+assert(!valid({...doc,paymentMethod:"unknown"}));assert(!valid({...doc,paymentDate:"invalid"}));
+assert(validProfile(null));assert(validProfile({business:"WAZ",contact:"",location:"",payment:"",logo:""}));
+assert(!validProfile({business:""}));console.log("Business profile and payment tracking checks passed.");
+
+assert(!validProfile({business:"Shop",contact:"",location:"",payment:"",items:[]}));
+assert(valid(JSON.parse(JSON.stringify({...doc,amountPaid:4000,paymentMethod:"Cash",paymentDate:"2026-12-23"}))));
