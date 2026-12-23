@@ -14,3 +14,13 @@ assert(!valid({...doc,business:{}}));
 assert(!valid({...doc,date:"invalid"}));
 console.log("All calculation and backup validation checks passed.");
 
+
+// Existing drafts remain valid; imported logos allow only small inline raster images.
+const logo="data:image/png;base64,iVBORw0KGgo=";
+assert(valid({...doc,logo}));
+assert(valid({...doc,logo:""}));
+for(const logo of [null,{},"https://example.com/logo.png","javascript:alert(1)",
+  "data:image/svg+xml;base64,PHN2Zz4=","data:image/png;base64,abc\" onerror=\"alert(1)",
+  "data:image/png;base64,"+"A".repeat(90000)])assert(!valid({...doc,logo}));
+assert(valid(JSON.parse(JSON.stringify({...doc,logo}))));
+console.log("Optional logo and legacy-draft checks passed.");

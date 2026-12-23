@@ -7,6 +7,8 @@ A lightweight invoice and quotation maker for small businesses in Malawi. A port
 - Live A4 preview and browser print / Save as PDF
 - Saved drafts on the current browser and JSON backup / restore
 - WhatsApp text summaries (attach a printed PDF separately)
+- Optional PNG, JPG or WebP business logo on the document and PDF (up to 5 MB before resizing)
+- Phone layout with large controls and Edit / Preview switching; desktop and A4 print layouts
 - Responsive layout, keyboard-accessible controls, no dependencies
 
 ## Run locally
@@ -29,7 +31,7 @@ In repository Settings → Pages, choose GitHub Actions as the source. The inclu
 `dist/core.js` validates imported records and computes totals using integer tambala. Line totals are rounded to tambala, the fixed discount is capped at subtotal, and tax applies to the discounted subtotal. `dist/app.js` handles the editor, escaped HTML previews, print view, WhatsApp summary and local storage. `dist/style.css` includes responsive and A4 print layouts.
 
 ## Data and limitations
-Documents stay in this browser's localStorage; there is no server, account, cross-device sync or payment processing. Save drafts explicitly and download backups. Clearing browser data removes drafts. Data is sent to WhatsApp only when you select its sharing action. Tax rates are supplied by the user; no statutory tax compliance is claimed. PDF export uses the browser print dialog. The app is a document generator, not a sales ledger or accounting system.
+Documents stay in this browser's localStorage; there is no server, account, cross-device sync or payment processing. Save drafts explicitly and download backups. Logos are resized in your browser and stored inside their documents, including JSON backups; older drafts without logos still work. Large collections of logo drafts can fill browser storage, so keep downloaded backups. Clearing browser data removes drafts. Data is sent to WhatsApp only when you select its sharing action. Tax rates are supplied by the user; no statutory tax compliance is claimed. PDF export uses the browser print dialog. The app is a document generator, not a sales ledger or accounting system.
 
 ## Portfolio and attribution
 Built by Wazingwa with AI-assisted development using ChatGPT/Codex. Review and understand the code before discussing implementation in an interview. Useful topics to demonstrate: responsive UI, DOM events, local persistence, input validation, safe HTML rendering, integer money calculations, backup validation, and static deployment.
